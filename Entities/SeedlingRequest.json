@@ -1,0 +1,85 @@
+{
+  "name": "SeedlingRequest",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "description": "Auto-generated request ID"
+    },
+    "requester_name": {
+      "type": "string",
+      "description": "Name of beneficiary"
+    },
+    "requester_email": {
+      "type": "string",
+      "description": "Email of requester"
+    },
+    "requester_phone": {
+      "type": "string",
+      "description": "Contact phone number"
+    },
+    "organization": {
+      "type": "string",
+      "description": "Organization name if applicable"
+    },
+    "requested_species": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "species": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "List of requested species and quantities"
+    },
+    "planting_location": {
+      "type": "string",
+      "description": "Where seedlings will be planted"
+    },
+    "purpose": {
+      "type": "string",
+      "description": "Purpose of planting (reforestation, landscaping, etc.)"
+    },
+    "request_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of request"
+    },
+    "preferred_pickup_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Preferred date to receive seedlings"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pending Site Validation",
+        "Site Approved",
+        "Site Rejected",
+        "Ready for Distribution",
+        "Distributed",
+        "Cancelled"
+      ],
+      "default": "Pending Site Validation"
+    },
+    "validation_id": {
+      "type": "string",
+      "description": "Link to site validation record"
+    },
+    "admin_notes": {
+      "type": "string",
+      "description": "Internal notes from admin"
+    }
+  },
+  "required": [
+    "requester_name",
+    "requester_email",
+    "requested_species",
+    "planting_location"
+  ]
+}

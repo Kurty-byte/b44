@@ -1,0 +1,88 @@
+{
+  "name": "EnvironmentalSensor",
+  "type": "object",
+  "properties": {
+    "sensor_id": {
+      "type": "string",
+      "description": "Unique sensor identifier"
+    },
+    "sensor_type": {
+      "type": "string",
+      "enum": [
+        "Temperature",
+        "Humidity",
+        "Soil Moisture",
+        "Combined"
+      ],
+      "description": "Type of sensor"
+    },
+    "nursery_bed_id": {
+      "type": "string",
+      "description": "Associated nursery bed"
+    },
+    "location_name": {
+      "type": "string",
+      "description": "Friendly location name"
+    },
+    "current_temperature": {
+      "type": "number",
+      "description": "Current temperature in Celsius"
+    },
+    "current_humidity": {
+      "type": "number",
+      "description": "Current humidity percentage"
+    },
+    "current_soil_moisture": {
+      "type": "number",
+      "description": "Current soil moisture percentage"
+    },
+    "temperature_status": {
+      "type": "string",
+      "enum": [
+        "OK",
+        "Warning",
+        "Critical"
+      ],
+      "default": "OK"
+    },
+    "humidity_status": {
+      "type": "string",
+      "enum": [
+        "OK",
+        "Warning",
+        "Critical"
+      ],
+      "default": "OK"
+    },
+    "moisture_status": {
+      "type": "string",
+      "enum": [
+        "OK",
+        "Warning",
+        "Critical"
+      ],
+      "default": "OK"
+    },
+    "last_reading_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the last reading was taken"
+    },
+    "needs_watering": {
+      "type": "boolean",
+      "default": false
+    },
+    "alert_triggered": {
+      "type": "boolean",
+      "default": false
+    },
+    "alert_message": {
+      "type": "string",
+      "description": "Alert details if any"
+    }
+  },
+  "required": [
+    "sensor_id",
+    "sensor_type"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "MortalityLog",
+  "type": "object",
+  "properties": {
+    "species_id": {
+      "type": "string",
+      "description": "Related species record"
+    },
+    "batch_code": {
+      "type": "string"
+    },
+    "date_logged": {
+      "type": "string",
+      "format": "date"
+    },
+    "healthy_count": {
+      "type": "number",
+      "description": "Number of healthy seedlings remaining"
+    },
+    "dead_count": {
+      "type": "number",
+      "description": "Number that died"
+    },
+    "cause_of_death": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Disease",
+          "Pest",
+          "Drought",
+          "Overwatering",
+          "Physical Damage",
+          "Unknown",
+          "Other"
+        ]
+      }
+    },
+    "mortality_percentage": {
+      "type": "number",
+      "description": "Percentage of mortality"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Photo evidence"
+    },
+    "logged_by": {
+      "type": "string",
+      "description": "Employee email"
+    },
+    "alert_triggered": {
+      "type": "boolean",
+      "default": false,
+      "description": "If mortality exceeded threshold"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "species_id",
+    "date_logged",
+    "healthy_count",
+    "dead_count"
+  ]
+}

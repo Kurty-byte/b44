@@ -1,0 +1,76 @@
+{
+  "name": "Distribution",
+  "type": "object",
+  "properties": {
+    "distribution_id": {
+      "type": "string",
+      "description": "Auto-generated distribution ID"
+    },
+    "request_id": {
+      "type": "string",
+      "description": "Related seedling request"
+    },
+    "batch_id": {
+      "type": "string",
+      "description": "Batch distributed from"
+    },
+    "distribution_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of distribution"
+    },
+    "species": {
+      "type": "string",
+      "description": "Species distributed"
+    },
+    "quantity_distributed": {
+      "type": "number",
+      "description": "Number of seedlings distributed"
+    },
+    "recipient_name": {
+      "type": "string",
+      "description": "Name of recipient"
+    },
+    "recipient_contact": {
+      "type": "string",
+      "description": "Contact info of recipient"
+    },
+    "releasing_officer": {
+      "type": "string",
+      "description": "Staff member who released seedlings"
+    },
+    "recipient_signature_url": {
+      "type": "string",
+      "description": "Digital signature or photo of recipient"
+    },
+    "distribution_photo_url": {
+      "type": "string",
+      "description": "Photo of distributed seedlings"
+    },
+    "qr_code_scanned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Was batch QR code scanned"
+    },
+    "follow_up_scheduled": {
+      "type": "boolean",
+      "default": false
+    },
+    "next_monitoring_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Scheduled follow-up date"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "distribution_date",
+    "batch_id",
+    "species",
+    "quantity_distributed",
+    "recipient_name",
+    "releasing_officer"
+  ]
+}

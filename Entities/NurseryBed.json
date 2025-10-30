@@ -1,0 +1,47 @@
+{
+  "name": "NurseryBed",
+  "type": "object",
+  "properties": {
+    "bed_code": {
+      "type": "string",
+      "description": "e.g., BED-A01"
+    },
+    "bed_name": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string",
+      "description": "Physical location in nursery"
+    },
+    "capacity": {
+      "type": "number",
+      "description": "Maximum seedling capacity"
+    },
+    "current_occupancy": {
+      "type": "number",
+      "default": 0
+    },
+    "assigned_employee": {
+      "type": "string",
+      "description": "Employee email responsible"
+    },
+    "qr_code_url": {
+      "type": "string",
+      "description": "QR code for quick lookup"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Active",
+        "Inactive",
+        "Maintenance"
+      ],
+      "default": "Active"
+    }
+  },
+  "required": [
+    "bed_code",
+    "bed_name",
+    "capacity"
+  ]
+}

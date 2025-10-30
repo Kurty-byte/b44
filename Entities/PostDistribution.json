@@ -1,0 +1,110 @@
+{
+  "name": "PostDistributionMonitoring",
+  "type": "object",
+  "properties": {
+    "distribution_id": {
+      "type": "string",
+      "description": "Related distribution record"
+    },
+    "monitoring_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of monitoring visit"
+    },
+    "monitoring_round": {
+      "type": "number",
+      "description": "Visit number (1st, 2nd, 3rd follow-up)"
+    },
+    "months_after_distribution": {
+      "type": "number",
+      "description": "Months since distribution"
+    },
+    "monitor_name": {
+      "type": "string",
+      "description": "Name of field monitor"
+    },
+    "gps_coordinates": {
+      "type": "string",
+      "description": "GPS location of planted seedlings"
+    },
+    "seedling_photos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Photos of planted seedlings"
+    },
+    "quantity_surviving": {
+      "type": "number",
+      "description": "Number of seedlings still alive"
+    },
+    "quantity_dead": {
+      "type": "number",
+      "description": "Number of dead seedlings"
+    },
+    "survival_rate": {
+      "type": "number",
+      "description": "Percentage survival rate"
+    },
+    "average_height_cm": {
+      "type": "number",
+      "description": "Average seedling height in cm"
+    },
+    "health_assessment": {
+      "type": "string",
+      "enum": [
+        "Excellent",
+        "Good",
+        "Fair",
+        "Poor",
+        "Critical"
+      ],
+      "description": "Overall health of planted seedlings"
+    },
+    "issues_observed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Drought",
+          "Pest Damage",
+          "Disease",
+          "Animal Damage",
+          "Poor Soil",
+          "Lack of Care",
+          "None"
+        ]
+      },
+      "description": "Problems identified"
+    },
+    "maintenance_status": {
+      "type": "string",
+      "enum": [
+        "Well Maintained",
+        "Partially Maintained",
+        "Neglected"
+      ],
+      "description": "How well recipient is caring for seedlings"
+    },
+    "recommendations": {
+      "type": "string",
+      "description": "Recommendations for improvement"
+    },
+    "next_visit_scheduled": {
+      "type": "string",
+      "format": "date",
+      "description": "Next scheduled monitoring date"
+    },
+    "monitoring_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "distribution_id",
+    "monitoring_date",
+    "monitor_name",
+    "quantity_surviving",
+    "survival_rate",
+    "health_assessment"
+  ]
+}

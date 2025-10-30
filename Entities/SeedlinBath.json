@@ -1,0 +1,72 @@
+{
+  "name": "SeedlingBatch",
+  "type": "object",
+  "properties": {
+    "batch_code": {
+      "type": "string",
+      "description": "Auto-generated: BATCH-YYYYMMDD-###"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pending Initial Inventory",
+        "Active Inventory",
+        "Ready for Distribution",
+        "Verified for Distribution",
+        "Partially Distributed",
+        "Fully Distributed"
+      ],
+      "default": "Pending Initial Inventory"
+    },
+    "date_received": {
+      "type": "string",
+      "format": "date",
+      "description": "Date wildlings were received"
+    },
+    "quantity_received": {
+      "type": "number",
+      "description": "Initial number of wildlings received"
+    },
+    "source_location": {
+      "type": "string",
+      "description": "Where wildlings came from"
+    },
+    "delivered_by": {
+      "type": "string",
+      "description": "Name of person who delivered"
+    },
+    "sample_photo_url": {
+      "type": "string",
+      "description": "Photo of sample seedlings"
+    },
+    "registered_by": {
+      "type": "string",
+      "description": "Email of employee who registered batch"
+    },
+    "segregated_by": {
+      "type": "string",
+      "description": "Email of employee who did initial inventory"
+    },
+    "segregation_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "discrepancy_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Missing seedlings after recount"
+    },
+    "discrepancy_explanation": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date_received",
+    "quantity_received",
+    "source_location",
+    "delivered_by"
+  ]
+}

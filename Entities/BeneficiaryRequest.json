@@ -1,0 +1,113 @@
+{
+  "name": "BeneficiaryRequest",
+  "type": "object",
+  "properties": {
+    "request_code": {
+      "type": "string",
+      "description": "Auto-generated request ID"
+    },
+    "beneficiary_name": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "contact_number": {
+      "type": "string"
+    },
+    "planting_site": {
+      "type": "string",
+      "description": "Location where seedlings will be planted"
+    },
+    "hectarage": {
+      "type": "number",
+      "description": "Land area in hectares"
+    },
+    "requested_species": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "species_name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "calculated_requirement": {
+      "type": "number",
+      "description": "Auto-calculated: hectarage * 830"
+    },
+    "request_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pending",
+        "Approved",
+        "Rejected",
+        "Released",
+        "Monitoring"
+      ],
+      "default": "Pending"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "release_schedule": {
+      "type": "string",
+      "format": "date"
+    },
+    "release_receipt_url": {
+      "type": "string",
+      "description": "PDF receipt with QR code"
+    },
+    "digital_signature_url": {
+      "type": "string"
+    },
+    "released_by": {
+      "type": "string"
+    },
+    "release_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "encoded_by": {
+      "type": "string",
+      "description": "On-office employee who encoded"
+    },
+    "is_blacklisted": {
+      "type": "boolean",
+      "default": false
+    },
+    "blacklist_reason": {
+      "type": "string"
+    },
+    "has_failure_history": {
+      "type": "boolean",
+      "default": false
+    },
+    "admin_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "beneficiary_name",
+    "address",
+    "contact_number",
+    "planting_site",
+    "requested_species"
+  ]
+}

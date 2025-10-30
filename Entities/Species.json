@@ -1,0 +1,87 @@
+{
+  "name": "Species",
+  "type": "object",
+  "properties": {
+    "batch_code": {
+      "type": "string",
+      "description": "Parent batch this species belongs to"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Fruit Tree",
+        "Forestry",
+        "Ornamental",
+        "Medicinal",
+        "Unidentified"
+      ],
+      "description": "Species category"
+    },
+    "species_name": {
+      "type": "string",
+      "description": "Common or scientific name"
+    },
+    "quantity_segregated": {
+      "type": "number",
+      "description": "Count after segregation"
+    },
+    "quantity_current": {
+      "type": "number",
+      "description": "Current count (updated by mortality)"
+    },
+    "quantity_dead": {
+      "type": "number",
+      "default": 0,
+      "description": "Total mortality"
+    },
+    "quantity_distributed": {
+      "type": "number",
+      "default": 0
+    },
+    "nursery_bed_id": {
+      "type": "string",
+      "description": "Assigned bed location"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Active Inventory",
+        "Ready for Distribution",
+        "Verified for Distribution",
+        "Depleted"
+      ],
+      "default": "Active Inventory"
+    },
+    "age_days": {
+      "type": "number",
+      "default": 0,
+      "description": "Days since segregation"
+    },
+    "average_height_cm": {
+      "type": "number",
+      "description": "Average height in cm"
+    },
+    "health_percentage": {
+      "type": "number",
+      "description": "Health rating 0-100%"
+    },
+    "ready_for_distribution": {
+      "type": "boolean",
+      "default": false
+    },
+    "verified_by": {
+      "type": "string",
+      "description": "Employee who verified readiness"
+    },
+    "verification_date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "batch_code",
+    "category",
+    "species_name",
+    "quantity_segregated"
+  ]
+}

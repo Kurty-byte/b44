@@ -1,0 +1,122 @@
+{
+  "name": "SiteMonitoring",
+  "type": "object",
+  "properties": {
+    "request_code": {
+      "type": "string",
+      "description": "Related beneficiary request"
+    },
+    "beneficiary_name": {
+      "type": "string"
+    },
+    "visit_number": {
+      "type": "number",
+      "description": "1st, 2nd, 3rd visit etc."
+    },
+    "scheduled_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "actual_visit_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "sms_sent": {
+      "type": "boolean",
+      "default": false
+    },
+    "sms_confirmed": {
+      "type": "boolean",
+      "default": false
+    },
+    "sms_attempts": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of SMS reminders sent"
+    },
+    "site_photos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Photos taken during visit"
+    },
+    "gps_coordinates": {
+      "type": "string",
+      "description": "Latitude, Longitude"
+    },
+    "survival_count": {
+      "type": "number",
+      "description": "Number of seedlings alive"
+    },
+    "total_planted": {
+      "type": "number",
+      "description": "Total that should be there"
+    },
+    "survival_rate": {
+      "type": "number",
+      "description": "Percentage surviving"
+    },
+    "visit_status": {
+      "type": "string",
+      "enum": [
+        "Scheduled",
+        "Confirmed",
+        "Completed",
+        "No Response",
+        "Failed",
+        "Not Planted"
+      ],
+      "default": "Scheduled"
+    },
+    "site_condition": {
+      "type": "string",
+      "enum": [
+        "Excellent",
+        "Good",
+        "Fair",
+        "Poor",
+        "Failed"
+      ],
+      "description": "Overall assessment"
+    },
+    "issues_found": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Not Planted",
+          "Planted Elsewhere",
+          "Poor Care",
+          "Disease",
+          "Pest",
+          "Drought",
+          "No Issues"
+        ]
+      }
+    },
+    "replacement_recommended": {
+      "type": "boolean",
+      "default": false
+    },
+    "blacklist_recommended": {
+      "type": "boolean",
+      "default": false
+    },
+    "blacklist_reason": {
+      "type": "string"
+    },
+    "monitored_by": {
+      "type": "string",
+      "description": "On-field employee email"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_code",
+    "scheduled_date",
+    "monitored_by"
+  ]
+}

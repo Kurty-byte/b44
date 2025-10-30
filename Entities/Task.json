@@ -1,0 +1,80 @@
+{
+  "name": "Task",
+  "type": "object",
+  "properties": {
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "Watering",
+        "Weeding",
+        "Fertilizing",
+        "Pest Control",
+        "Monitoring",
+        "Site Visit",
+        "Other"
+      ],
+      "description": "Type of task"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Employee email"
+    },
+    "nursery_bed_id": {
+      "type": "string"
+    },
+    "batch_code": {
+      "type": "string"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Urgent"
+      ],
+      "default": "Medium"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pending",
+        "In Progress",
+        "Completed",
+        "Overdue",
+        "Cancelled"
+      ],
+      "default": "Pending"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Photo evidence required"
+    },
+    "gps_coordinates": {
+      "type": "string"
+    },
+    "completion_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_type",
+    "title",
+    "assigned_to",
+    "due_date"
+  ]
+}

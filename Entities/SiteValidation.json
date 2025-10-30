@@ -1,0 +1,87 @@
+{
+  "name": "SiteValidation",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "description": "Related seedling request ID"
+    },
+    "validator_name": {
+      "type": "string",
+      "description": "Name of field personnel conducting validation"
+    },
+    "validation_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of site visit"
+    },
+    "gps_coordinates": {
+      "type": "string",
+      "description": "GPS coordinates of site"
+    },
+    "site_photos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Photos of the planting site"
+    },
+    "soil_type": {
+      "type": "string",
+      "description": "Observed soil type"
+    },
+    "site_accessibility": {
+      "type": "string",
+      "enum": [
+        "Easy",
+        "Moderate",
+        "Difficult"
+      ],
+      "description": "How accessible is the site"
+    },
+    "water_source_available": {
+      "type": "boolean",
+      "description": "Is there a water source nearby"
+    },
+    "site_condition": {
+      "type": "string",
+      "enum": [
+        "Excellent",
+        "Good",
+        "Fair",
+        "Poor"
+      ],
+      "description": "Overall site condition"
+    },
+    "validation_notes": {
+      "type": "string",
+      "description": "Field notes and observations"
+    },
+    "recommended_species": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Species recommended for this site"
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": [
+        "Approved",
+        "Rejected",
+        "Needs Review"
+      ],
+      "default": "Needs Review"
+    },
+    "rejection_reason": {
+      "type": "string",
+      "description": "Reason if rejected"
+    }
+  },
+  "required": [
+    "request_id",
+    "validator_name",
+    "validation_date",
+    "approval_status"
+  ]
+}
